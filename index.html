@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>с днем рождения, любимая</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 55%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Dancing Script', 'Poppins', cursive, sans-serif;
+            overflow-x: hidden;
+            cursor: pointer;
+            padding: 20px;
+        }
+
+        /* Конверт-карточка */
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 248, 245, 0.95);
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 0 0 12px rgba(255, 215, 200, 0.5), 0 0 0 6px white;
+            overflow: hidden;
+            transform: scale(0.9);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: scale(0.97);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Хедер с сердечками */
+        .header {
+            background: linear-gradient(120deg, #ff758c, #ff7eb3);
+            padding: 30px 20px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatHeart 4s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Основной контент */
+        .content {
+            padding: 35px 25px 25px;
+            text-align: center;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #c44569;
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #5d3a3a;
+            background: #fff0e7;
+            padding: 20px;
+            border-radius: 35px;
+            margin: 20px 0;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 8px 20px rgba(255,100,100,0.1);
+        }
+
+        /* Счетчик причин любви / комплиментов */
+        .reasons {
+            background: #ffe6f0;
+            border-radius: 60px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .reason-title {
+            font-size: 1.3rem;
+            color: #b23c5c;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .reason-text {
+            font-size: 1rem;
+            padding: 10px;
+            background: white;
+            border-radius: 40px;
+            display: inline-block;
+            min-width: 200px;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .next-reason {
+            background: #ff9eb5;
+            border: none;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 1rem;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        .next-reason:hover {
+            background: #ff7b99;
+            transform: scale(1.02);
+        }
+
+        /* Фото галлерея мини */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .gallery-item {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #ffc3a0, #ffafbd);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.7rem;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) rotate(3deg);
+        }
+
+        /* Музыка и кнопка */
+        .music-btn {
+            background: #ffb7c5;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #3f2e2e;
+            margin: 15px 0;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .music-btn:hover {
+            background: #ffa1b3;
+            transform: scale(0.97);
+        }
+
+        /* Конфетти по клику */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        footer {
+            background: #f7cdd9;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a15571;
+            font-style: italic;
+        }
+
+        @media (max-width: 500px) {
+            .greeting { font-size: 1.4rem; }
+            .message { font-size: 0.95rem; }
+            .header h1 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="birthdayCard">
+    <div class="header">
+        <h1>с днем рождения! 🎂</h1>
+        <p>моей самой красивой и любимой</p>
+        <div class="floating-hearts" id="heartsContainer"></div>
+    </div>
+    <div class="content">
+        <div class="greeting">люблю тебя</div>
+        <div class="message">
+            моя киса,<br><br>
+            в твой день я хочу пожелать тебе всего самого лучшего и невероятное счастье. 
+            ты все для меня, ты моя великолепная. пусть все твои желания сбываются, а этот день будет самым счастливым! 
+            <br><br>
+            я тебя очень люблю ❤️
+        </div>
+
+        <div class="reasons">
+            <div class="reason-title"> почему ты лучшая для меня?</div>
+            <div id="reasonDisplay" class="reason-text">я утонула в твоих глазах</div>
+            <button class="next-reason" id="nextReasonBtn">✨ еще причина ✨</button>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item">🐱</div>
+            <div class="gallery-item">🌸</div>
+            <div class="gallery-item">🎀</div>
+            <div class="gallery-item">💎</div>
+            <div class="gallery-item">⭐</div>
+        </div>
+
+        <button class="music-btn" id="musicToggleBtn">
+            романтик для тебя 🎵
+        </button>
+        <button class="music-btn" id="confettiBtn">
+            уху 🎉
+        </button>
+    </div>
+    <footer>
+        с любовью для моей Liebe 💌
+    </footer>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://raw.githubusercontent.com/mashaf2/party/main/No.%201%20Party%20Anthem%204.mp3" type="audio/mpeg">
+    <!-- Если ссылка недоступна, молча проигнорируется, но музыка не обязательна -->
+</audio>
+
+<script>
+    // ------------------- Плавающие сердечки -------------------
+    function createFloatingHeart() {
+        const heartContainer = document.getElementById('heartsContainer');
+        if (!heartContainer) return;
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['❤️', '💖', '💗', '💓', '🌸', '✨'][Math.floor(Math.random() * 6)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = 3 + Math.random() * 4 + 's';
+        heart.style.fontSize = 15 + Math.random() * 20 + 'px';
+        heartContainer.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 4000);
+    }
+    setInterval(createFloatingHeart, 700);
+
+    // ------------------- Список комплиментов -------------------
+    const reasonsList = [
+        "на твои губки я готова смотреть вечно",
+        "ты каждый день делаешь мою жизнь лучше",
+        "я готова смотреть на тебя вечно",
+        "даже обычный день с тобой становится праздником",
+        "ты всегда рядом и поддерживаешь меня",
+        "твоя нежность и забота это все для меня",
+        "ты делаешь меня счастливой просто своим существованием",
+        "твои слова делают меня счастливой",
+        "ты самая родная"
+    ];
+    let currentReasonIndex = 0;
+    const reasonDisplay = document.getElementById('reasonDisplay');
+    const nextReasonBtn = document.getElementById('nextReasonBtn');
+
+    function updateReason() {
+        reasonDisplay.textContent = reasonsList[currentReasonIndex];
+        reasonDisplay.style.transform = "scale(0.98)";
+        setTimeout(() => { reasonDisplay.style.transform = "scale(1)"; }, 150);
+        currentReasonIndex = (currentReasonIndex + 1) % reasonsList.length;
+    }
+    nextReasonBtn.addEventListener('click', updateReason);
+    updateReason(); // показать первый сразу
+
+    // ------------------- Музыкальная кнопка -------------------
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicToggleBtn');
+    let isMusicPlaying = false;
+
+    // Автозапуск музыки заблокирован браузерами, поэтому только по клику
+    musicBtn.addEventListener('click', () => {
+        if (isMusicPlaying) {
+            music.pause();
+            musicBtn.innerHTML = 'романтик для тебя 🎵';
+        } else {
+            music.play().catch(e => console.log("Аудио не загружено или блокировка"));
+            musicBtn.innerHTML = 'вырубай братан';
+        }
+        isMusicPlaying = !isMusicPlaying;
+    });
+
+    // ------------------- Конфетти (праздничный салют) -------------------
+    const confettiBtn = document.getElementById('confettiBtn');
+    function launchConfetti() {
+        const duration = 2500;
+        const end = Date.now() + duration;
+
+        const colors = ['#ff7eb3', '#ff758c', '#fda7a7', '#ffb347', '#ffd966', '#c44569'];
+
+        (function frame() {
+            confetti({
+                particleCount: 3,
+                angle: 60,
+                spread: 70,
+                origin: { x: 0, y: 0.6 },
+                colors: colors,
+                startVelocity: 18,
+            });
+            confetti({
+                particleCount: 3,
+                angle: 120,
+                spread: 70,
+                origin: { x: 1, y: 0.6 },
+                colors: colors,
+                startVelocity: 18,
+            });
+            confetti({
+                particleCount: 8,
+                spread: 100,
+                origin: { y: 0.7 },
+                startVelocity: 20,
+                colors: colors,
+            });
+
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        })();
+
+        // Дополнительно большая порция
+        confetti({ particleCount: 200, spread: 120, origin: { y: 0.6 }, startVelocity: 25, colors: colors });
+    }
+
+    confettiBtn.addEventListener('click', () => {
+        launchConfetti();
+        // также создаем всплывающие сообщения
+        for(let i=0;i<5;i++) {
+            setTimeout(() => {
+                const msg = document.createElement('div');
+                msg.innerText = ['🎂', '💖', '✨', '🎁', '🎈'][Math.floor(Math.random()*5)];
+                msg.style.position = 'fixed';
+                msg.style.left = Math.random() * 90 + '%';
+                msg.style.bottom = '0px';
+                msg.style.fontSize = '28px';
+                msg.style.pointerEvents = 'none';
+                msg.style.zIndex = '2000';
+                msg.style.opacity = '1';
+                msg.style.transition = 'all 2s ease-out';
+                document.body.appendChild(msg);
+                setTimeout(() => {
+                    msg.style.transform = 'translateY(-400px)';
+                    msg.style.opacity = '0';
+                    setTimeout(() => msg.remove(), 2000);
+                }, 50);
+            }, i*200);
+        }
+    });
+
+    // клик по карточке - тоже небольшое конфетти (сюрприз)
+    document.getElementById('birthdayCard').addEventListener('click', (e) => {
+        if(e.target === confettiBtn || e.target === nextReasonBtn || e.target === musicBtn) return;
+        confetti({ particleCount: 45, spread: 70, origin: { y: 0.8 }, startVelocity: 12 });
+    });
+
+    // Инициализация библиотеки конфетти (вставка скрипта)
+    const scriptConf = document.createElement('script');
+    scriptConf.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1';
+    document.head.appendChild(scriptConf);
+    window.confetti = window.confetti || (()=>{}); // fallback
+
+    // Дополнительно: подставим глобальный объект, когда загрузится
+    scriptConf.onload = () => {
+        console.log("Конфетти готово");
+        window.confetti = canvasConfetti;
+    };
+    // fallback, если скрипт очень долго
+    setTimeout(() => {
+        if(typeof canvasConfetti !== 'undefined') window.confetti = canvasConfetti;
+    }, 1000);
+</script>
+
+<!-- Чтобы конфетти работало гарантированно, создадим временный fallback (необязательно) -->
+<script>
+    // если библиотека не загрузилась, заглушка (просто вывод в консоль)
+    if(typeof canvasConfetti === 'undefined') {
+        window.canvasConfetti = () => console.log("для тебя (библиотека не загрузилась, но эффект нарисован в душе)");
+    }
+</script>
+
+</body>
+</html>
